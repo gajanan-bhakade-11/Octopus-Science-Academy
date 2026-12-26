@@ -96,20 +96,11 @@ export function HeroSection({ onEnquireClick }: HeroSectionProps) {
 
             {/* Main Editorial Photo Frame */}
             <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#070E22] shadow-editorial-dark">
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <div className="relative aspect-video w-full overflow-hidden bg-[#0B1530]">
                 <img
                   src={heroStudentsImg}
-                  alt="Indian science students studying together with physics diagrams and a tablet in a focused modern learning environment"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
-                {/* Subtle midnight gradient vignette for seamless editorial integration */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1530]/75 via-[#0B1530]/10 to-transparent"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#245BDB]/18 via-transparent to-transparent"
+                  alt="Octopus Science Academy, Washim — Your Dream. Our Mission. MHT-CET, JEE, and NEET coaching banner"
+                  className="h-full w-full object-contain object-center transition-transform duration-700 hover:scale-[1.02]"
                 />
               </div>
 

@@ -1,4 +1,5 @@
 import profRamAwacharImg from '../assets/prof-ram-awachar.jpg';
+import profShwetaAwacharImg from '../assets/prof-shweta-awachar.jpg';
 import type {
   ApproachStep,
   CourseItem,
@@ -301,12 +302,13 @@ export const FACULTY_SLOTS: FacultySlot[] = [
     id: 'fac-biology',
     roleTitle: 'Biology',
     subject: 'Biology',
-    namePlaceholder: 'Faculty Name — To Be Updated',
-    qualificationPlaceholder: 'Qualification pending confirmation',
-    experiencePlaceholder: 'Teaching experience editable',
-    bio: 'Core educator profile focused on NCERT mastery for NEET UG and MHT-CET.',
-    initials: 'BI',
-    isPlaceholder: true,
+    namePlaceholder: 'Prof. Miss. Shweta Awachar',
+    qualificationPlaceholder: '',
+    experiencePlaceholder: '',
+    bio: 'Faculty for Biology, guiding students in NCERT mastery, conceptual clarity, and structured preparation for NEET UG and MHT-CET.',
+    initials: 'SA',
+    photoUrl: profShwetaAwacharImg,
+    isPlaceholder: false,
   },
 ];
 
