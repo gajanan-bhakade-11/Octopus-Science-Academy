@@ -71,9 +71,17 @@ export interface TestimonialSlot {
 export interface GallerySlot {
   id: string;
   title: string;
-  category: 'Classrooms' | 'Teaching Sessions' | 'Student Activities' | 'Infrastructure' | 'Events';
+  category:
+    | 'Hostel'
+    | 'Classrooms'
+    | 'Teaching Sessions'
+    | 'Student Activities'
+    | 'Infrastructure'
+    | 'Events';
   caption: string;
   statusNote: string;
+  imageUrl?: string;
+  imageAlt?: string;
   isPlaceholder: boolean;
 }
 

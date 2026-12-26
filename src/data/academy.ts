@@ -1,3 +1,6 @@
+import hostelPoster1Img from '../assets/hostel-poster-1.jpg';
+import hostelPoster2Img from '../assets/hostel-poster-2.jpg';
+import octopusHostelAdmissionImg from '../assets/octopus-hostel-admission.jpg';
 import profRamAwacharImg from '../assets/prof-ram-awachar.jpg';
 import profShwetaAwacharImg from '../assets/prof-shweta-awachar.jpg';
 import type {
@@ -344,6 +347,7 @@ export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
 
 export const GALLERY_CATEGORIES = [
   'All',
+  'Hostel',
   'Classrooms',
   'Teaching Sessions',
   'Student Activities',
@@ -356,6 +360,42 @@ export const GALLERY_CATEGORIES = [
  * Stock imagery is intentionally NOT misrepresented as actual academy photographs.
  */
 export const GALLERY_SLOTS: GallerySlot[] = [
+  {
+    id: 'gal-hostel-admission',
+    title: "Girl's Hostel & Residential Programme",
+    category: 'Hostel',
+    caption:
+      "Residential Girl's Hostel and Admission Open details for Foundation (5th to 10th), 11th & 12th, Repeaters, NEET, IIT-JEE, and MHT-CET at Somani City, Washim.",
+    statusNote: 'Hostel & Admissions',
+    imageUrl: octopusHostelAdmissionImg,
+    imageAlt:
+      "Prof. Ram Awachar Sir's Octopus Science Academy Washim Girl's Hostel residential programme and admission open details for NEET, IIT-JEE, MHT-CET, and Foundation",
+    isPlaceholder: false,
+  },
+  {
+    id: 'gal-hostel-iitians',
+    title: "Girl's Hostel — Residential Campus & IITians Faculty",
+    category: 'Hostel',
+    caption:
+      "Octopus Science Academy Girl's Hostel and Residential Programme in Somani City, Washim with IITians faculty, Career Foundation (5th–10th), 11th & 12th NEET, IIT-JEE, MHT-CET, and Repeaters.",
+    statusNote: 'Hostel & Residential',
+    imageUrl: hostelPoster1Img,
+    imageAlt:
+      "Prof. Ram Awachar Sir's Octopus Science Academy Girl's Hostel residential programme with IITians faculty at Somani City, Washim",
+    isPlaceholder: false,
+  },
+  {
+    id: 'gal-hostel-campus-view',
+    title: "Girl's Hostel Building & Admissions Open",
+    category: 'Hostel',
+    caption:
+      "Dedicated Girl's Hostel facility behind HDFC Bank, Somani City, Washim for NEET, IIT-JEE, MHT-CET, Foundation, and Repeaters.",
+    statusNote: 'Hostel Facility',
+    imageUrl: hostelPoster2Img,
+    imageAlt:
+      "Octopus Science Academy Girl's Hostel building and residential programme admissions open in Washim",
+    isPlaceholder: false,
+  },
   {
     id: 'gal-1',
     title: 'Main Lecture Classroom',

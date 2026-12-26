@@ -4,6 +4,7 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
+  Home,
   Maximize2,
   Presentation,
   Sparkles,
@@ -15,6 +16,7 @@ import { useReveal } from '../hooks/useReveal';
 import type { GallerySlot } from '../types/academy';
 
 const CATEGORY_ICONS: Record<GallerySlot['category'], typeof Camera> = {
+  Hostel: Home,
   Classrooms: Presentation,
   'Teaching Sessions': Camera,
   'Student Activities': Users,
@@ -113,18 +115,34 @@ export function GallerySection() {
                 onClick={() => setLightboxIndex(index)}
                 className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[1.5rem] border border-[#DCE6F8] bg-[#F5F8FF] text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#4285FF] hover:shadow-academic"
               >
-                <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center bg-gradient-to-br from-[#101D3A] via-[#193065] to-[#245BDB] p-6 text-center text-white">
-                  <div className="bg-science-grid pointer-events-none absolute inset-0 opacity-45" />
-                  <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xs transition-transform duration-300 group-hover:scale-110">
-                    <Icon className="h-6.5 w-6.5 text-[#9DC1FF]" />
+                {slot.imageUrl ? (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0B1530] via-[#132347] to-[#1C356E] p-2">
+                    <img
+                      src={slot.imageUrl}
+                      alt={slot.imageAlt || slot.title}
+                      className="h-full w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-[#0B1429]/80 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#C9DAFA] backdrop-blur-xs">
+                      {slot.statusNote}
+                    </span>
+                    <span className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B1429]/75 text-white opacity-85 transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
                   </div>
-                  <span className="relative mt-3 rounded-full border border-white/15 bg-[#0B1429]/60 px-3 py-1 text-[10.5px] font-semibold tracking-wider text-[#C9DAFA] uppercase">
-                    {slot.statusNote}
-                  </span>
-                  <span className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white/12 text-white opacity-80 transition-opacity group-hover:opacity-100">
-                    <Maximize2 className="h-4 w-4" />
-                  </span>
-                </div>
+                ) : (
+                  <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center bg-gradient-to-br from-[#101D3A] via-[#193065] to-[#245BDB] p-6 text-center text-white">
+                    <div className="bg-science-grid pointer-events-none absolute inset-0 opacity-45" />
+                    <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xs transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-6.5 w-6.5 text-[#9DC1FF]" />
+                    </div>
+                    <span className="relative mt-3 rounded-full border border-white/15 bg-[#0B1429]/60 px-3 py-1 text-[10.5px] font-semibold tracking-wider text-[#C9DAFA] uppercase">
+                      {slot.statusNote}
+                    </span>
+                    <span className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white/12 text-white opacity-80 transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
+                  </div>
+                )}
 
                 <div className="p-5">
                   <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#245BDB]">
@@ -163,22 +181,32 @@ export function GallerySection() {
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative flex aspect-[16/9] flex-col items-center justify-center bg-gradient-to-br from-[#101D3A] via-[#193065] to-[#245BDB] p-8 text-center text-white">
-              <div className="bg-science-grid pointer-events-none absolute inset-0 opacity-45" />
-              {(() => {
-                const Icon = CATEGORY_ICONS[activeSlot.category];
-                return (
-                  <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-white/25 bg-white/10">
-                    <Icon className="h-9 w-9 text-[#9DC1FF]" />
+            <div className="relative flex aspect-[16/9] max-h-[70vh] flex-col items-center justify-center bg-gradient-to-br from-[#101D3A] via-[#193065] to-[#245BDB] p-4 text-center text-white sm:p-6">
+              {activeSlot.imageUrl ? (
+                <img
+                  src={activeSlot.imageUrl}
+                  alt={activeSlot.imageAlt || activeSlot.title}
+                  className="max-h-full max-w-full rounded-xl object-contain"
+                />
+              ) : (
+                <>
+                  <div className="bg-science-grid pointer-events-none absolute inset-0 opacity-45" />
+                  {(() => {
+                    const Icon = CATEGORY_ICONS[activeSlot.category];
+                    return (
+                      <div className="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-white/25 bg-white/10">
+                        <Icon className="h-9 w-9 text-[#9DC1FF]" />
+                      </div>
+                    );
+                  })()}
+                  <div className="relative mt-4 text-xs font-semibold uppercase tracking-widest text-[#FF9D52]">
+                    {activeSlot.statusNote}
                   </div>
-                );
-              })()}
-              <div className="relative mt-4 text-xs font-semibold uppercase tracking-widest text-[#FF9D52]">
-                {activeSlot.statusNote}
-              </div>
-              <p className="relative mt-2 max-w-md text-sm text-[#D4E2FF]">
-                Replace this slot with an authentic high-resolution photograph from Octupus Science Academy, Washim.
-              </p>
+                  <p className="relative mt-2 max-w-md text-sm text-[#D4E2FF]">
+                    Replace this slot with an authentic high-resolution photograph from Octupus Science Academy, Washim.
+                  </p>
+                </>
+              )}
 
               {/* Prev / Next Controls inside lightbox */}
               {filteredSlots.length > 1 && (

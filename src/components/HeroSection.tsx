@@ -99,7 +99,7 @@ export function HeroSection({ onEnquireClick }: HeroSectionProps) {
               <div className="relative aspect-video w-full overflow-hidden bg-[#0B1530]">
                 <img
                   src={heroStudentsImg}
-                  alt="Octopus Science Academy, Washim — Your Dream. Our Mission. MHT-CET, JEE, and NEET coaching banner"
+                  alt="Octopus Science Academy Washim — IIT-JEE, NEET, MHT-CET, and Foundation coaching banner"
                   className="h-full w-full object-contain object-center transition-transform duration-700 hover:scale-[1.02]"
                 />
               </div>
